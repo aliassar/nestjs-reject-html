@@ -15,7 +15,9 @@ POST /comments  {"user":{"bio":"<img src=x onerror=alert(1)>"}}
 
 ## Install
 
-Not on npm yet, the first release is coming soon.
+```bash
+npm install nestjs-reject-html
+```
 
 It needs NestJS 11 or 12 and Node.js 20.19+ or 22.12+, and has no dependencies of its own. Import `RejectHtmlModule` once, in the root module.
 
