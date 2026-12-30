@@ -1,0 +1,82 @@
+{
+  "name": "nestjs-reject-html",
+  "version": "0.1.0",
+  "description": "Rejects HTML in NestJS requests by default, as a second layer against XSS. Allow it per route or per field with @AcceptHtml().",
+  "keywords": [
+    "nestjs",
+    "nest",
+    "xss",
+    "html",
+    "security",
+    "validation",
+    "guard"
+  ],
+  "license": "MIT",
+  "author": "aliassar",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aliassar/nestjs-reject-html.git"
+  },
+  "bugs": "https://github.com/aliassar/nestjs-reject-html/issues",
+  "homepage": "https://github.com/aliassar/nestjs-reject-html#readme",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node -r @swc-node/register --test --test-timeout=30000 test/*.test.ts",
+    "prepublishOnly": "npm test && npm run typecheck"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^11.0.0 || ^12.0.0",
+    "@nestjs/microservices": "^11.0.0 || ^12.0.0",
+    "@nestjs/websockets": "^11.0.0 || ^12.0.0",
+    "rxjs": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@nestjs/microservices": {
+      "optional": true
+    },
+    "@nestjs/websockets": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@apollo/server": "^5.5.5",
+    "@as-integrations/express5": "^1.1.2",
+    "@fastify/multipart": "^10.1.10",
+    "@nestjs/apollo": "^14.3.2",
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/graphql": "^14.3.2",
+    "@nestjs/microservices": "^12.7.6",
+    "@nestjs/platform-express": "^12.7.6",
+    "@nestjs/platform-fastify": "^12.7.6",
+    "@nestjs/platform-ws": "^12.8.0",
+    "@nestjs/websockets": "^12.7.6",
+    "@swc-node/register": "^1.12.1",
+    "@swc/core": "^1.16.32",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "graphql": "^16.16.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.9.3",
+    "ws": "^8.23.4"
+  }
+}
